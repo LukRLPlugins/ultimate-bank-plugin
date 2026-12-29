@@ -2,14 +2,11 @@ package com.ultimatebank.feature.banksearch;
 
 import com.ultimatebank.UltimateBankConfig;
 import com.ultimatebank.core.BankFeature;
+import com.ultimatebank.core.sidebar.Sidebar;
+import com.ultimatebank.core.sidebar.SidebarTab;
 import com.ultimatebank.core.snapshots.Snapshot;
 import com.ultimatebank.core.snapshots.SnapshotLocation;
 import com.ultimatebank.core.snapshots.StorageSnapshots;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -25,12 +22,11 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.game.ItemManager;
-import net.runelite.client.ui.ClientToolbar;
-import net.runelite.client.ui.NavigationButton;
 
 /**
- * A sidebar panel of the bank and POH costume room storage contents, grouped by location and searchable, plus what
- * each visit took out or put in. Built from the saved snapshots. Ported from Where's My Stuff by Wozak-1; see docs/features/wheres-my-stuff.md.
+ * The Items and History sidebar tabs: the bank and POH costume room storage contents, grouped by location and
+ * searchable, plus what each visit took out or put in. Built from the saved snapshots. Ported from Where's My Stuff by
+ * Wozak-1; see docs/features/bank-search.md.
  */
 @Singleton
 public class BankSearchFeature implements BankFeature
@@ -41,7 +37,7 @@ public class BankSearchFeature implements BankFeature
 	private ClientThread clientThread;
 
 	@Inject
-	private ClientToolbar clientToolbar;
+	private Sidebar sidebar;
 
 	@Inject
 	private ItemManager itemManager;
@@ -57,7 +53,8 @@ public class BankSearchFeature implements BankFeature
 
 	private final Consumer<SnapshotLocation> snapshotListener = location -> refresh();
 	private BankSearchPanel panel;
-	private NavigationButton navButton;
+	private SidebarTab itemsTab;
+	private SidebarTab historyTab;
 
 	@Override
 	public boolean isEnabled(UltimateBankConfig config)
@@ -68,15 +65,14 @@ public class BankSearchFeature implements BankFeature
 	@Override
 	public void startUp()
 	{
-		panel = new BankSearchPanel(itemManager::getImage, config.bankSearchValueType(),
+		BankSearchPanel panel = new BankSearchPanel(itemManager::getImage, config.bankSearchValueType(),
 			type -> configManager.setConfiguration(UltimateBankConfig.GROUP, "bankSearchValueType", type));
-		navButton = NavigationButton.builder()
-			.tooltip("Bank Search")
-			.icon(createIcon())
-			.priority(9)
-			.panel(panel)
-			.build();
-		clientToolbar.addNavigation(navButton);
+		this.panel = panel;
+		// One component, so the search text stays when switching between them
+		itemsTab = new SidebarTab("Items", 1, panel, () -> panel.setView(BankSearchPanel.View.ITEMS));
+		historyTab = new SidebarTab("History", 2, panel, () -> panel.setView(BankSearchPanel.View.HISTORY));
+		sidebar.add(itemsTab);
+		sidebar.add(historyTab);
 		snapshots.addListener(snapshotListener);
 		refresh();
 	}
@@ -85,8 +81,10 @@ public class BankSearchFeature implements BankFeature
 	public void shutDown()
 	{
 		snapshots.removeListener(snapshotListener);
-		clientToolbar.removeNavigation(navButton);
-		navButton = null;
+		sidebar.remove(historyTab);
+		sidebar.remove(itemsTab);
+		historyTab = null;
+		itemsTab = null;
 		panel = null;
 	}
 
@@ -154,22 +152,5 @@ public class BankSearchFeature implements BankFeature
 			return new StuffRow(id, item.getName(), 0, price, location);
 		});
 		return new StuffRow(itemId, known.getName(), quantity, known.getUnitPrice(), location);
-	}
-
-	/**
-	 * A small magnifying glass, drawn rather than shipped as a PNG.
-	 */
-	private static BufferedImage createIcon()
-	{
-		BufferedImage icon = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		Graphics2D g = icon.createGraphics();
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g.setColor(new Color(220, 220, 220));
-		g.setStroke(new BasicStroke(2f));
-		g.drawOval(2, 2, 8, 8);
-		g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		g.drawLine(10, 10, 14, 14);
-		g.dispose();
-		return icon;
 	}
 }

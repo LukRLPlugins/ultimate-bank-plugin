@@ -6,7 +6,7 @@
   settings on login, so the Configuration panel shows the logged-in character's values. A character seen for the
   first time keeps the current values. Everything else (marker style, panel, ignore list) is shared. Snapshots,
   detected tiers and filled STASH units were already per character.
-- **Shown as:** "Bank Savings" (panel, sidebar button; settings sections "Bank Savings: …"). Code and config keys keep the
+- **Shown as:** "Savings" (sidebar tab) and "Bank Savings" (settings sections "Bank Savings: …"). Code and config keys keep the
   original `storageSavings` name (keys are released, so they never change).
 - **Status:** see docs/roadmap.md
 - **Sources:** Wasted Bank Space by Riley McGee (https://github.com/mcgeer/WastedBankSpace, Hub commit `1cb3b28`),
@@ -17,7 +17,7 @@
 After the bank has been opened this session:
 - **Bank marker:** each storable bank item is marked in a configurable style (item outline, box outline, corner triangle, or corner icon; colour, outline thickness, marker size and corner are configurable; the icon is drawn 8 px bigger than the triangle at the same size). The corner icon is the sprite of the storage the item would go in (e.g. the tackle box, a max cape for the cape rack), on a dark badge edged in the marker colour; an item that fits several storages shows the top-ranked one, as the `storable` tab does. Sprites are cropped to their visible pixels and shrunk with area averaging (never enlarged), and the triangle shows until a sprite has loaded. Hovering lists every enabled
   place it can go, with at most 3 STASH units plus "...and N more".
-- **Sidebar panel:** ranks storage locations by how many bank slots they would free, most first. POH builds are
+- **Savings tab** of the shared sidebar panel (`core/sidebar`): ranks storage locations by how many bank slots they would free, most first. POH builds are
   orange. Click a location to list its items. This answers "which upgrade frees the most space". An "Edit storage
   locations & tiers" button opens the plugin settings (`core/SettingsOpener`).
 - **`storable` tag tab:** a virtual bank tag (core `TagManager.registerTag`) showing only flagged items. The tab is
@@ -75,7 +75,7 @@ Section "Bank Savings: General":
 
 Section "Bank Savings: Tiers": `storageSavingsTier<Storage>` dropdowns (Auto-detect / Not built / tiers).
 Detected tiers per RS profile: `storageSavingsTierDetected.<STORAGE>` (tier index, -1 = not built).
-| `storageSavingsPanel` | boolean | true |
+| `storageSavingsPanel` ("Savings tab", in section "Sidebar") | boolean | true |
 | `storageSavingsKeepBis` | boolean | true |
 | `storageSavingsIgnored` | String | "" |
 | `storageSavingsStash` | boolean | false |
@@ -117,7 +117,7 @@ Internal (not shown): `storageSavingsTagTabCreated` (global), `storageSavingsSta
 - [ ] Hover a title: it turns yellow with "click to show only this". Click it: only that group shows, with "click to
       show all". Withdraw everything: the title stays. Click it: all groups again. Closing the bank also ends the focus
 - [ ] Open the bank. Storable items get a yellow corner marker, and hovering lists where they can go
-- [ ] Sidebar chest icon › panel ranks locations with slot counts; POH ones orange; click to expand/collapse
+- [ ] Sidebar chest icon › Savings tab ranks locations with slot counts; POH ones orange; click to expand/collapse
 - [ ] Bank shows a `storable` tag tab (treasure chest icon); opening it shows only marked items
 - [ ] Shift-right-click a marked item › "Ignore storable": marker disappears, item appears in the config text box;
       shift-right-click again › "Unignore storable" brings it back
@@ -127,7 +127,7 @@ Internal (not shown): `storageSavingsTagTabCreated` (global), `storageSavingsSta
       best-in-slot" is on
 - [ ] STASH units on: after a game tick, STASH items you've built-but-not-filled are flagged; open the POH STASH
       chart once and check filled units drop out
-- [ ] Turn the feature off: markers, panel icon and `storable` tab all disappear; turn on again: they return
+- [ ] Turn the feature off: markers, Savings tab and `storable` tab all disappear; turn on again: they return
 - [ ] Edge: placeholders are never marked; bank search and other tag tabs still show markers only on items
 
 ## Open questions

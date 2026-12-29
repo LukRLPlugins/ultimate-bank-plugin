@@ -1,17 +1,17 @@
 # Luk's Odd Bank Space Saver
 
-A bank toolkit for [RuneLite](https://runelite.net), formerly called **Ultimate Bank**, with two sidebar panels:
+A bank toolkit for [RuneLite](https://runelite.net), formerly called **Ultimate Bank**, with one sidebar panel (chest icon):
 
-- **Bank Savings** finds banked items that could be stored somewhere else, and which storage upgrades free
+- **Bank Savings** (Savings tab) finds banked items that could be stored somewhere else, and which storage upgrades free
   the most bank space.
-- **Bank Search** shows everything you own across your bank and POH storage, and what each visit changed.
+- **Bank Search** (Items and History tabs) shows everything you own across your bank and POH storage, and what each visit changed.
 
 > **New in 1.6:** a new name (your settings and saved data stay as they are), and a **Corner icon** marker that shows
 > which storage each item would go in.
 > See the [changelog](CHANGELOG.md) for every version.
 
 ## Bank Savings
-Open your bank: items that could live somewhere else get a marker, and the panel (chest icon) ranks where the space
+Open your bank: items that could live somewhere else get a marker, and the **Savings** tab ranks where the space
 would come from.
 
 <table>
@@ -53,7 +53,7 @@ would come from.
 </table>
 
 ## Bank Search
-A panel (magnifier icon) that remembers your bank and storage, per character:
+The **Items** and **History** tabs remember your bank and storage, per character:
 - the bank and its potion storage, the POH costume room storages and pet house, seed vault, tackle box, huntsman's kit
   and forestry kit (open each once so it's recorded)
 - your tool leprechaun, fossil storage, master scroll book, Nightmare Zone potions, Elnock Inquisitor and Hallowed
@@ -87,18 +87,19 @@ Small changes to what clicks in the bank do. Each only reorders a menu's own opt
   new tab.
 
 ## Settings
-Everything is under **Configuration › Luk's Odd Bank Space Saver**, and each panel can be turned off on its own:
+Everything is under **Configuration › Luk's Odd Bank Space Saver**, where each part can be turned off on its own:
 
 | Section | What's in it |
 |---|---|
-| Bank Savings: General | Markers, panel, `storable` tab, STASH units, ignore list |
+| Sidebar | Which tabs to show: Savings, and Items with History. Turn both off to remove the button |
+| Bank Savings: General | Markers, `storable` tab, STASH units, ignore list |
 | Bank Savings: Locations | Which storages to consider |
 | Bank Savings: Tiers | Your POH costume room tiers (auto-detect or pick one) |
-| Bank Search: General | Turn the search panel on, how many visits to keep, GE or high alch values |
+| Bank Search: General | How many visits to keep, GE or high alch values |
 | Bank Tweaks | Turn the bank tweaks on, and each tweak |
 
 New features start **off** when you update, so nothing changes until you turn them on. Updated from 1.1 or earlier?
-Turn on Bank Search under *Bank Search: General*. Bank Tweaks (1.4) is under *Bank Tweaks*.
+Turn on *Search and History tabs* under *Sidebar*. Bank Tweaks (1.4) is under *Bank Tweaks*.
 
 ## Development
 Requires JDK 11.

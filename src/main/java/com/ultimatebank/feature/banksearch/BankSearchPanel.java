@@ -1,5 +1,7 @@
 package com.ultimatebank.feature.banksearch;
 
+import com.ultimatebank.core.sidebar.ScrollContent;
+import com.ultimatebank.core.sidebar.WrappedLabel;
 import com.ultimatebank.core.snapshots.Snapshot;
 import com.ultimatebank.core.snapshots.SnapshotLocation;
 import java.awt.BorderLayout;
@@ -8,7 +10,6 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.Rectangle;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Collections;
@@ -28,10 +29,7 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.ListCellRenderer;
-import javax.swing.ScrollPaneConstants;
-import javax.swing.Scrollable;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
@@ -40,8 +38,6 @@ import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.ui.components.IconTextField;
-import net.runelite.client.ui.components.materialtabs.MaterialTab;
-import net.runelite.client.ui.components.materialtabs.MaterialTabGroup;
 import net.runelite.client.util.AsyncBufferedImage;
 import net.runelite.client.util.QuantityFormatter;
 
@@ -49,7 +45,7 @@ import net.runelite.client.util.QuantityFormatter;
  * Bank and POH storage contents grouped by location, and a history of what each visit changed. Searchable.
  * Must only be touched on the Swing thread.
  */
-class BankSearchPanel extends PluginPanel
+class BankSearchPanel extends JPanel
 {
 	private static final Color WARN = new Color(255, 152, 31);
 	private static final Color STALE = new Color(230, 70, 70);
@@ -59,7 +55,7 @@ class BankSearchPanel extends PluginPanel
 	private static final int MAX_ROWS = 200;
 	private static final int ROW_HEIGHT = 36;
 
-	private enum View
+	enum View
 	{
 		ITEMS, HISTORY
 	}
@@ -91,21 +87,14 @@ class BankSearchPanel extends PluginPanel
 	 */
 	BankSearchPanel(IntFunction<AsyncBufferedImage> images, ValueType initialValueType, Consumer<ValueType> onValueType)
 	{
-		super(false);
+		super(new BorderLayout(0, 6));
 		this.images = images;
-		setLayout(new BorderLayout(0, 6));
-		setBorder(new EmptyBorder(10, 10, 10, 10));
 
 		JPanel top = new JPanel();
 		top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
-		JLabel title = new JLabel("Bank Search");
-		title.setFont(FontManager.getRunescapeBoldFont());
-		title.setForeground(Color.WHITE);
-		top.add(leftAligned(title));
-
 		search.setIcon(IconTextField.Icon.SEARCH);
 		search.setToolTipText("Search by item name or location");
-		search.setPreferredSize(new Dimension(PANEL_WIDTH - 20, 30));
+		search.setPreferredSize(new Dimension(PluginPanel.PANEL_WIDTH - 20, 30));
 		search.getDocument().addDocumentListener(new DocumentListener()
 		{
 			@Override
@@ -129,13 +118,6 @@ class BankSearchPanel extends PluginPanel
 		search.addClearListener(this::rebuild);
 		top.add(leftAligned(search));
 
-		MaterialTabGroup tabs = new MaterialTabGroup();
-		tabs.setLayout(new GridLayout(1, 2));
-		MaterialTab itemsTab = tab("Items", tabs, View.ITEMS);
-		tab("History", tabs, View.HISTORY);
-		tabs.select(itemsTab);
-		top.add(leftAligned(tabs));
-
 		sort.setToolTipText("Sort items by");
 		sort.addActionListener(e -> rebuild());
 		valueType.setSelectedItem(initialValueType);
@@ -154,13 +136,7 @@ class BankSearchPanel extends PluginPanel
 		add(top, BorderLayout.NORTH);
 
 		content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-		JPanel holder = new WidthTrackingPanel();
-		holder.add(content, BorderLayout.NORTH);
-		JScrollPane scroll = new JScrollPane(holder);
-		scroll.setBorder(BorderFactory.createEmptyBorder());
-		scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-		scroll.getVerticalScrollBar().setUnitIncrement(ROW_HEIGHT);
-		add(scroll, BorderLayout.CENTER);
+		add(ScrollContent.scroll(content, ROW_HEIGHT), BorderLayout.CENTER);
 
 		rebuild();
 	}
@@ -180,18 +156,10 @@ class BankSearchPanel extends PluginPanel
 		rebuild();
 	}
 
-	private MaterialTab tab(String name, MaterialTabGroup tabs, View tabView)
+	void setView(View view)
 	{
-		MaterialTab tab = new MaterialTab(name, tabs, null);
-		tab.setHorizontalAlignment(SwingConstants.CENTER);
-		tab.setOnSelectEvent(() ->
-		{
-			view = tabView;
-			rebuild();
-			return true;
-		});
-		tabs.addTab(tab);
-		return tab;
+		this.view = view;
+		rebuild();
 	}
 
 	private void rebuild()
@@ -381,7 +349,11 @@ class BankSearchPanel extends PluginPanel
 
 	private static JLabel note(String text)
 	{
-		JLabel label = small("<html>" + text + "</html>", ColorScheme.LIGHT_GRAY_COLOR);
+		JLabel label = new WrappedLabel();
+		label.setText("<html>" + text + "</html>");
+		label.setFont(FontManager.getRunescapeSmallFont());
+		label.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
+		label.setAlignmentX(LEFT_ALIGNMENT);
 		label.setBorder(new EmptyBorder(4, 0, 4, 0));
 		return label;
 	}
@@ -499,47 +471,6 @@ class BankSearchPanel extends PluginPanel
 				: index % 2 == 0 ? ColorScheme.DARKER_GRAY_COLOR : ColorScheme.DARK_GRAY_COLOR);
 			setToolTipText(share == null ? row.getName() : row.getName() + " · " + share + " of everything you own");
 			return this;
-		}
-	}
-
-	/**
-	 * Scroll content that's always exactly as wide as the sidebar, so nothing is ever cut off on the right.
-	 */
-	private static class WidthTrackingPanel extends JPanel implements Scrollable
-	{
-		WidthTrackingPanel()
-		{
-			super(new BorderLayout());
-		}
-
-		@Override
-		public Dimension getPreferredScrollableViewportSize()
-		{
-			return getPreferredSize();
-		}
-
-		@Override
-		public int getScrollableUnitIncrement(Rectangle visible, int orientation, int direction)
-		{
-			return ROW_HEIGHT;
-		}
-
-		@Override
-		public int getScrollableBlockIncrement(Rectangle visible, int orientation, int direction)
-		{
-			return visible.height;
-		}
-
-		@Override
-		public boolean getScrollableTracksViewportWidth()
-		{
-			return true;
-		}
-
-		@Override
-		public boolean getScrollableTracksViewportHeight()
-		{
-			return false;
 		}
 	}
 }
