@@ -6,8 +6,8 @@ A bank toolkit for [RuneLite](https://runelite.net), formerly called **Ultimate 
   the most bank space.
 - **Bank Search** shows everything you own across your bank and POH storage, and what each visit changed.
 
-> **New in 1.5:** Bank Search covers your potion storage, steel key ring, master scroll book, Nightmare Zone
-> potions, Elnock Inquisitor and Hallowed Sepulchre tools.
+> **New in 1.6:** a new name (your settings and saved data stay as they are), and a **Corner icon** marker that shows
+> which storage each item would go in.
 > See the [changelog](CHANGELOG.md) for every version.
 
 ## Bank Savings
@@ -29,6 +29,7 @@ would come from.
 
 - **Markers:** every storable item is marked. Hover it to see where it can go (POH costume room, bookcase, pet
   house, tackle box, seed vault, tool leprechaun, STASH units and more) and how many your POH already holds.
+- **Marker styles:** corner triangle, corner icon (a picture of the storage it would go in), item outline or box outline.
 - **Upgrade ranking:** storage sorted by bank slots freed. Click a row to list its items.
 - **POH tiers:** detected when you visit your costume room, so only what fits is suggested. Upgrade hints only name
   furniture your Construction level can build.
