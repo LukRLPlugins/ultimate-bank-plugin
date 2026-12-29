@@ -19,19 +19,28 @@ public interface UltimateBankConfig extends Config
 {
 	String GROUP = "ultimatebank";
 
+	// ---- Sidebar ----
+
+	@ConfigSection(
+		name = "Sidebar",
+		description = "Which tabs the plugin's sidebar panel has. Turn both off to remove its button",
+		position = 0
+	)
+	String sidebarSection = "sidebarSection";
+
 	// ---- Storage savings ----
 
 	@ConfigSection(
 		name = "Bank Savings: General",
 		description = "Find banked items that could be stored elsewhere, and which storage upgrades free the most bank space",
-		position = 0
+		position = 1
 	)
 	String storageSavingsSection = "storageSavingsSection";
 
 	@ConfigSection(
 		name = "Bank Savings: Locations",
 		description = "Which storage locations to consider",
-		position = 1,
+		position = 2,
 		closedByDefault = true
 	)
 	String storageSavingsLocationsSection = "storageSavingsLocationsSection";
@@ -163,10 +172,10 @@ public interface UltimateBankConfig extends Config
 
 	@ConfigItem(
 		keyName = "storageSavingsPanel",
-		name = "Sidebar panel",
-		description = "Show a sidebar panel ranking storage locations by how many bank slots they would free",
-		section = storageSavingsSection,
-		position = 10
+		name = "Savings tab",
+		description = "Rank storage locations by how many bank slots they would free. Needs Bank Savings to be on",
+		section = sidebarSection,
+		position = 0
 	)
 	default boolean storageSavingsPanel()
 	{
@@ -362,7 +371,7 @@ public interface UltimateBankConfig extends Config
 		name = "Bank Savings: Tiers",
 		description = "Which tier of each costume room storage you've built, so only what fits is suggested. "
 			+ "Auto-detect reads it when you're in your costume room.",
-		position = 2,
+		position = 3,
 		closedByDefault = true
 	)
 	String storageSavingsTiersSection = "storageSavingsTiersSection";
@@ -401,17 +410,17 @@ public interface UltimateBankConfig extends Config
 
 	@ConfigSection(
 		name = "Bank Search: General",
-		description = "A sidebar panel to search your bank and POH storage, and see what each visit changed",
-		position = 3
+		description = "Options for the sidebar's Items and History tabs",
+		position = 4
 	)
 	String bankSearchSection = "bankSearchSection";
 
 	@ConfigItem(
 		keyName = "bankSearchEnabled",
-		name = "Enable",
-		description = "Add a sidebar panel to search your bank and POH storage (open each once so it's recorded)",
-		section = bankSearchSection,
-		position = 0
+		name = "Search and History tabs",
+		description = "Search your bank and POH storage, and see what each visit changed (open each once so it's recorded)",
+		section = sidebarSection,
+		position = 1
 	)
 	default boolean bankSearchEnabled()
 	{
@@ -473,7 +482,7 @@ public interface UltimateBankConfig extends Config
 	@ConfigSection(
 		name = "Bank Tweaks",
 		description = "Small changes to what clicks in the bank do",
-		position = 4,
+		position = 5,
 		closedByDefault = true
 	)
 	String bankTweaksSection = "bankTweaksSection";

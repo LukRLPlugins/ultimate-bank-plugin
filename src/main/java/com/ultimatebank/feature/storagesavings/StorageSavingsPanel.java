@@ -1,5 +1,7 @@
 package com.ultimatebank.feature.storagesavings;
 
+import com.ultimatebank.core.sidebar.ScrollContent;
+import com.ultimatebank.core.sidebar.WrappedLabel;
 import com.ultimatebank.core.snapshots.Snapshot;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -16,17 +18,17 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.FontManager;
-import net.runelite.client.ui.PluginPanel;
 
 /**
  * Ranks storage locations by how many bank slots they would free. Click a location to list its items.
  * Must only be touched on the Swing thread.
  */
-class StorageSavingsPanel extends PluginPanel
+class StorageSavingsPanel extends JPanel
 {
 	private static final Color UPGRADE = new Color(120, 200, 120);
+	private static final int SCROLL_STEP = 32;
 
-	private final JLabel summary = new JLabel();
+	private final JLabel summary = new WrappedLabel();
 	private final JPanel ranking = new JPanel();
 	/** Locations the user has expanded, kept across updates */
 	private final Set<String> expanded = new HashSet<>();
@@ -38,14 +40,9 @@ class StorageSavingsPanel extends PluginPanel
 	 */
 	StorageSavingsPanel(Runnable openSettings)
 	{
-		setLayout(new BorderLayout(0, 8));
-		setBorder(new EmptyBorder(10, 10, 10, 10));
+		super(new BorderLayout());
 
 		JPanel header = new JPanel(new BorderLayout(0, 4));
-		JLabel title = new JLabel("Bank Savings");
-		title.setFont(FontManager.getRunescapeBoldFont());
-		title.setForeground(Color.WHITE);
-		header.add(title, BorderLayout.NORTH);
 		summary.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
 		header.add(summary, BorderLayout.CENTER);
 		JButton settings = new JButton("Edit storage locations & tiers");
@@ -53,10 +50,12 @@ class StorageSavingsPanel extends PluginPanel
 		settings.setFocusPainted(false);
 		settings.addActionListener(e -> openSettings.run());
 		header.add(settings, BorderLayout.SOUTH);
-		add(header, BorderLayout.NORTH);
-
 		ranking.setLayout(new BoxLayout(ranking, BoxLayout.Y_AXIS));
-		add(ranking, BorderLayout.CENTER);
+
+		JPanel content = new JPanel(new BorderLayout(0, 8));
+		content.add(header, BorderLayout.NORTH);
+		content.add(ranking, BorderLayout.CENTER);
+		add(ScrollContent.scroll(content, SCROLL_STEP), BorderLayout.CENTER);
 
 		rebuild();
 	}

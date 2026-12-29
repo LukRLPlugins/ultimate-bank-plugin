@@ -3,6 +3,8 @@ package com.ultimatebank.feature.storagesavings;
 import com.ultimatebank.UltimateBankConfig;
 import com.ultimatebank.core.BankFeature;
 import com.ultimatebank.core.SettingsOpener;
+import com.ultimatebank.core.sidebar.Sidebar;
+import com.ultimatebank.core.sidebar.SidebarTab;
 import com.ultimatebank.core.snapshots.Snapshot;
 import com.ultimatebank.core.snapshots.SnapshotLocation;
 import com.ultimatebank.core.snapshots.StorageSnapshots;
@@ -12,11 +14,7 @@ import com.ultimatebank.feature.storagesavings.stash.StashUnit;
 import com.ultimatebank.feature.storagesavings.tiers.PohStorage;
 import com.ultimatebank.feature.storagesavings.tiers.PohTiers;
 import com.ultimatebank.feature.storagesavings.tiers.TierPlanner;
-import java.awt.Color;
-import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
-import java.awt.RenderingHints;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -63,8 +61,6 @@ import net.runelite.client.events.RuneScapeProfileChanged;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.input.MouseAdapter;
 import net.runelite.client.input.MouseManager;
-import net.runelite.client.ui.ClientToolbar;
-import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
 
 /**
@@ -100,7 +96,7 @@ public class StorageSavingsFeature implements BankFeature
 	private MouseManager mouseManager;
 
 	@Inject
-	private ClientToolbar clientToolbar;
+	private Sidebar sidebar;
 
 	@Inject
 	private StorageSavingsOverlay overlay;
@@ -118,7 +114,7 @@ public class StorageSavingsFeature implements BankFeature
 	private StashTracker stashTracker;
 
 	private StorageSavingsPanel panel;
-	private NavigationButton navButton;
+	private SidebarTab tab;
 
 	@Inject
 	private StorageSnapshots snapshots;
@@ -180,13 +176,8 @@ public class StorageSavingsFeature implements BankFeature
 		mouseManager.registerMouseListener(titleClicks);
 
 		panel = new StorageSavingsPanel(settingsOpener::open);
-		navButton = NavigationButton.builder()
-			.tooltip("Bank Savings")
-			.icon(createIcon())
-			.priority(8)
-			.panel(panel)
-			.build();
-		syncPanel();
+		tab = new SidebarTab("Savings", 0, panel, () -> { });
+		syncTab();
 
 		tagTab.setBankOpen(client.getWidget(InterfaceID.Bankmain.ITEMS) != null);
 		tagTab.sync();
@@ -207,8 +198,8 @@ public class StorageSavingsFeature implements BankFeature
 		overlayManager.remove(overlay);
 		overlayManager.remove(titlesOverlay);
 		mouseManager.unregisterMouseListener(titleClicks);
-		clientToolbar.removeNavigation(navButton);
-		navButton = null;
+		sidebar.remove(tab);
+		tab = null;
 		panel = null;
 		snapshots.removeListener(snapshotListener);
 		tagTab.remove();
@@ -245,7 +236,7 @@ public class StorageSavingsFeature implements BankFeature
 		switch (event.getKey())
 		{
 			case "storageSavingsPanel":
-				syncPanel();
+				syncTab();
 				return;
 			case "storageSavingsTagTab":
 			case "storageSavingsTagTabGroups":
@@ -743,37 +734,21 @@ public class StorageSavingsFeature implements BankFeature
 		return namesToIds;
 	}
 
-	private void syncPanel()
+	private void syncTab()
 	{
-		if (navButton == null)
+		// Local copy: this can run on the Swing thread while the feature stops
+		SidebarTab tab = this.tab;
+		if (tab == null)
 		{
 			return;
 		}
 		if (config.storageSavingsPanel())
 		{
-			clientToolbar.addNavigation(navButton);
+			sidebar.add(tab);
 		}
 		else
 		{
-			clientToolbar.removeNavigation(navButton);
+			sidebar.remove(tab);
 		}
-	}
-
-	/**
-	 * A small chest icon, drawn rather than shipped as a PNG.
-	 */
-	private static BufferedImage createIcon()
-	{
-		BufferedImage icon = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		Graphics2D g = icon.createGraphics();
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g.setColor(new Color(120, 72, 32));
-		g.fillRoundRect(1, 4, 14, 11, 3, 3);
-		g.setColor(new Color(160, 100, 48));
-		g.fillRoundRect(1, 2, 14, 5, 3, 3);
-		g.setColor(new Color(255, 200, 0));
-		g.fillRect(7, 6, 2, 4);
-		g.dispose();
-		return icon;
 	}
 }

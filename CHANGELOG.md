@@ -2,6 +2,12 @@
 
 What changed in each version of Luk's Odd Bank Space Saver (formerly Ultimate Bank), newest first.
 
+## Unreleased
+**Changed**
+- One sidebar button instead of two: **Savings**, **Items** and **History** are now tabs of the same panel.
+- Both of its on/off settings are together in the new **Sidebar** section. Turn both off to remove the button. What you
+  had turned on or off stays that way.
+
 ## 1.6.0
 **New**
 - Bank Savings: a **Corner icon** marker style. Each storable item shows the icon of the storage it would go in (a

@@ -44,7 +44,7 @@
   nothing is lost; vials from `VarPlayerID.POTIONSTORE_VIALS`. Not recorded until it holds something.
 - **Not readable (#41):** the spice rack and Flamtaer bag have no container, varbit or interface data on the client;
   they'd need their "Check" chat message, which nobody has captured yet.
-- **Sidebar panel** (magnifier icon), with one search box over two tabs:
+- **Sidebar tabs** "Items" and "History" of the shared sidebar panel (`core/sidebar`), with one search box for both:
   - **Items:** a collapsible section per location: name (POH in orange), item count, total value, "seen X ago"
     (orange/red once old/stale). A search opens every section it matches; searching a location name shows all its
     items. Sort by Value (stack value), Quantity or Name.
@@ -64,8 +64,8 @@
 Dropped for v1 (follow-ups): equipment stat comparison, STASH units in the search.
 
 ## Config
-Section "Bank Search: General": `bankSearchEnabled` (true for new installs; set false once for existing installs by
-`core/FeatureRollout`), `bankSearchSnapshotCount` ("Visits kept", 5, 2–20, also used by core snapshots),
+Section "Sidebar": `bankSearchEnabled` ("Search and History tabs", true for new installs; set false once for existing installs by
+`core/FeatureRollout`). Section "Bank Search: General": `bankSearchSnapshotCount` ("Visits kept", 5, 2–20, also used by core snapshots),
 `bankSearchWarnHours` (24), `bankSearchStaleHours` (168), `bankSearchValueType` (GE price / High alch, GE).
 Storage savings: `storageSavingsUseSnapshots` (true).
 Stored per RS profile: `ultimatebank.snapshots.<location>` (JSON list of `{quantities, takenAt}`, oldest first).
@@ -80,13 +80,13 @@ Stored per RS profile: `ultimatebank.snapshots.<location>` (JSON list of `{quant
 - `core/snapshots/PohStorageScanner`: storage from interface text (`SnapshotLocation.fromInterfaceText`), stored
   items = item widgets under `PohCostumes.ITEMS` with opacity 0. Logs `PohCostumes.TIER` text (for #14).
 - `feature/banksearch`: `SnapshotDiff`, `VisitLog` (history → visits) and `StuffGroups` (group/filter/sort) are
-  pure; `StuffRow`/`StuffVisit` are display rows; `BankSearchPanel` (sections, `MaterialTabGroup`, a `JList`
+  pure; `StuffRow`/`StuffVisit` are display rows; `BankSearchPanel` (one component behind both tabs: sections, a `JList`
   renderer per section); `BankSearchFeature` rebuilds on snapshot changes (client thread for names/prices).
 - Tests: `SnapshotDiffTest`, `VisitLogTest`, `StuffGroupsTest`, `SnapshotJsonTest`, `SnapshotHistoryTest`.
 
 ## In-game test checklist
-- [ ] Existing install (the dev profile has v1.x data): first launch has the panel **off** and the setting unticked.
-      Tick it: the magnifier button appears; restart: still on. A fresh profile starts with it **on**.
+- [ ] Existing install (the dev profile has v1.x data): first launch has Items and History **off** and the setting unticked.
+      Tick "Search and History tabs": both tabs appear; restart: still on. A fresh profile starts with it **on**.
 - [ ] Items tab: the Bank section shows its item count, value and "seen 0 minutes ago"; click to open it: rows have
       icons, quantities and values; click again to close
 - [ ] Open each POH storage: it gets its own section (orange name)
