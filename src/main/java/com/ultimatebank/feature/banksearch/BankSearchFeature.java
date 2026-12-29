@@ -71,7 +71,7 @@ public class BankSearchFeature implements BankFeature
 		panel = new BankSearchPanel(itemManager::getImage, config.bankSearchValueType(),
 			type -> configManager.setConfiguration(UltimateBankConfig.GROUP, "bankSearchValueType", type));
 		navButton = NavigationButton.builder()
-			.tooltip("Ultimate Bank Search")
+			.tooltip("Bank Search")
 			.icon(createIcon())
 			.priority(9)
 			.panel(panel)

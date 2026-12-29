@@ -1,11 +1,15 @@
 # Changelog
 
-What changed in each version of Ultimate Bank, newest first.
+What changed in each version of Luk's Odd Bank Space Saver (formerly Ultimate Bank), newest first.
 
 ## Unreleased
 **New**
 - Bank Savings: a **Corner icon** marker style. Each storable item shows the icon of the storage it would go in (a
   tackle box for fishing gear, a max cape for skillcapes, and so on). Marker size sets its size too.
+
+**Changed**
+- Ultimate Bank is now called **Luk's Odd Bank Space Saver**. Your settings and saved data stay as they are.
+- The sidebar panels are now just **Bank Savings** and **Bank Search**.
 
 ## 1.5.1
 **Fixed**

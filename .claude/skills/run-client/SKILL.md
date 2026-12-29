@@ -16,7 +16,7 @@ argument-hint: [account name, e.g. 1, 2, main]
    - Close any dev client that's still open first (two clients on one account kick each other). Stopping the Gradle task doesn't close the game window; ask the user to close it.
 4. Tell the user (including which account it logs in as):
    - With a Jagex account, the dev client needs credentials exported once. See https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
-   - Where to find the plugin: Configuration › "Ultimate Bank"
+   - Where to find the plugin: Configuration › "Luk's Odd Bank Space Saver"
    - **What to test**: the checklist from the relevant `docs/features/<name>.md`
 5. **Never** interact with the game client yourself (no screenshots + clicks, no input automation). That violates Jagex's rules (AGENTS.md › Testing).
 6. If the user reports a problem, read the `com.ultimatebank` lines in `~/.runelite/logs/client.log` first.

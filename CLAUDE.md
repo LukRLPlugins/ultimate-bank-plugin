@@ -1,6 +1,9 @@
 @AGENTS.md
 
-# Ultimate Bank — project guide
+# Luk's Odd Bank Space Saver — project guide
+
+Formerly Ultimate Bank. The repo, package, config group `ultimatebank` and Hub ID `ultimate-bank` keep the old name, so
+nobody loses their install or settings. Never rename those.
 
 An all-in-one RuneLite bank plugin that combines and tunes features from existing Plugin Hub
 plugins (tag layouts, inventory setups, bank value, search, POH storage hints). **Target: Plugin

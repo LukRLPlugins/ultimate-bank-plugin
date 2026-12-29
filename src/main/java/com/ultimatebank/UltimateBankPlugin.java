@@ -25,8 +25,8 @@ import net.runelite.client.plugins.banktags.BankTagsPlugin;
 // Needed to inject core bank tag services (BankTagsService, TagManager)
 @PluginDependency(BankTagsPlugin.class)
 @PluginDescriptor(
-	name = "Ultimate Bank",
-	description = "Free up bank space and find anything you own: storable item markers, POH upgrade hints, and a bank and POH search",
+	name = "Luk's Odd Bank Space Saver",
+	description = "Free up bank space and find anything you own: storable item markers, POH upgrade hints, and a bank and POH search. Formerly Ultimate Bank",
 	tags = {"bank", "storage", "poh", "costume", "space", "stash", "tackle box", "seed vault", "wasted", "search", "find", "history"}
 )
 public class UltimateBankPlugin extends Plugin

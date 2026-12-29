@@ -98,7 +98,7 @@ class BankSearchPanel extends PluginPanel
 
 		JPanel top = new JPanel();
 		top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
-		JLabel title = new JLabel("Ultimate Bank Search");
+		JLabel title = new JLabel("Bank Search");
 		title.setFont(FontManager.getRunescapeBoldFont());
 		title.setForeground(Color.WHITE);
 		top.add(leftAligned(title));

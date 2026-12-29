@@ -1,4 +1,4 @@
-# Ultimate Bank Search
+# Bank Search
 
 - **Package:** `com.ultimatebank.feature.banksearch` (+ shared `core/snapshots`)
 - **Formerly:** "Where's my stuff" (renamed in #21 before release; keys were never released).
@@ -113,4 +113,4 @@ Stored per RS profile: `ultimatebank.snapshots.<location>` (JSON list of `{quant
       login with the right counts; potion storage: a section after opening the bank, each potion as 1-dose × doses
 - [ ] Set "Visits kept" to 2: after the next visit, at most one card per location
 - [ ] Large bank: scrolling stays smooth
-- [ ] Turn off "Ultimate Bank Search": button disappears; Storage savings unaffected (saved bank, "(N stored)")
+- [ ] Turn off "Bank Search": button disappears; Storage savings unaffected (saved bank, "(N stored)")

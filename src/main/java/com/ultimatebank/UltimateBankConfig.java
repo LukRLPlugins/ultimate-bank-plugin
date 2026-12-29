@@ -397,7 +397,7 @@ public interface UltimateBankConfig extends Config
 		return TierChoice.TreasureChest.AUTO_DETECT;
 	}
 
-	// ---- Ultimate Bank Search ----
+	// ---- Bank Search ----
 
 	@ConfigSection(
 		name = "Bank Search: General",

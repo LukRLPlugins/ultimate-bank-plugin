@@ -4,7 +4,7 @@ import com.ultimatebank.core.snapshots.SnapshotLocation;
 import lombok.Value;
 
 /**
- * One item in one location, as shown in the Ultimate Bank Search panel. In a visit, quantity is the change (negative =
+ * One item in one location, as shown in the Bank Search panel. In a visit, quantity is the change (negative =
  * taken out).
  */
 @Value

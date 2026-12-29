@@ -20,7 +20,7 @@ import net.runelite.client.ui.overlay.OverlayMenuEntry;
 @Singleton
 public class SettingsOpener
 {
-	private static final OverlayMenuEntry CONFIGURE = new OverlayMenuEntry(MenuAction.RUNELITE_OVERLAY_CONFIG, "Configure", "Ultimate Bank");
+	private static final OverlayMenuEntry CONFIGURE = new OverlayMenuEntry(MenuAction.RUNELITE_OVERLAY_CONFIG, "Configure", "Luk's Odd Bank Space Saver");
 
 	private final ClientThread clientThread;
 	private final EventBus eventBus;
@@ -43,7 +43,7 @@ public class SettingsOpener
 	}
 
 	/**
-	 * Opens Ultimate Bank's settings. Safe to call from any thread.
+	 * Opens the plugin's settings. Safe to call from any thread.
 	 */
 	public void open()
 	{

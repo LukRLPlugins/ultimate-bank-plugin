@@ -1,16 +1,16 @@
-# Ultimate Bank
+# Luk's Odd Bank Space Saver
 
-A bank toolkit for [RuneLite](https://runelite.net) with two sidebar panels:
+A bank toolkit for [RuneLite](https://runelite.net), formerly called **Ultimate Bank**, with two sidebar panels:
 
-- **Ultimate Bank Savings** finds banked items that could be stored somewhere else, and which storage upgrades free
+- **Bank Savings** finds banked items that could be stored somewhere else, and which storage upgrades free
   the most bank space.
-- **Ultimate Bank Search** shows everything you own across your bank and POH storage, and what each visit changed.
+- **Bank Search** shows everything you own across your bank and POH storage, and what each visit changed.
 
-> **New in 1.5:** Ultimate Bank Search covers your potion storage, steel key ring, master scroll book, Nightmare Zone
+> **New in 1.5:** Bank Search covers your potion storage, steel key ring, master scroll book, Nightmare Zone
 > potions, Elnock Inquisitor and Hallowed Sepulchre tools.
 > See the [changelog](CHANGELOG.md) for every version.
 
-## Ultimate Bank Savings
+## Bank Savings
 Open your bank: items that could live somewhere else get a marker, and the panel (chest icon) ranks where the space
 would come from.
 
@@ -21,7 +21,7 @@ would come from.
       <sub>Markers on items that could be stored outside the bank</sub>
     </td>
     <td align="center" valign="top">
-      <img src="docs/images/storage-panel.png" alt="Ultimate Bank Savings panel ranking storage by bank slots freed" height="420"><br>
+      <img src="docs/images/storage-panel.png" alt="Bank Savings panel ranking storage by bank slots freed" height="420"><br>
       <sub>Each storage, the bank slots it frees,<br>your POH tier and what an upgrade adds</sub>
     </td>
   </tr>
@@ -51,7 +51,7 @@ would come from.
   </tr>
 </table>
 
-## Ultimate Bank Search
+## Bank Search
 A panel (magnifier icon) that remembers your bank and storage, per character:
 - the bank and its potion storage, the POH costume room storages and pet house, seed vault, tackle box, huntsman's kit
   and forestry kit (open each once so it's recorded)
@@ -69,11 +69,11 @@ A panel (magnifier icon) that remembers your bank and storage, per character:
 <table>
   <tr>
     <td align="center" valign="top">
-      <img src="docs/images/search-items.png" alt="Ultimate Bank Search items tab: the bank grouped by location with quantities and values" height="420"><br>
+      <img src="docs/images/search-items.png" alt="Bank Search items tab: the bank grouped by location with quantities and values" height="420"><br>
       <sub>Items: everything in a location, most valuable first</sub>
     </td>
     <td align="center" valign="top">
-      <img src="docs/images/search-history.png" alt="Ultimate Bank Search history tab: what each bank and POH visit changed" height="420"><br>
+      <img src="docs/images/search-history.png" alt="Bank Search history tab: what each bank and POH visit changed" height="420"><br>
       <sub>History: what each visit took out or put in</sub>
     </td>
   </tr>
@@ -86,7 +86,7 @@ Small changes to what clicks in the bank do. Each only reorders a menu's own opt
   new tab.
 
 ## Settings
-Everything is under **Configuration › Ultimate Bank**, and each panel can be turned off on its own:
+Everything is under **Configuration › Luk's Odd Bank Space Saver**, and each panel can be turned off on its own:
 
 | Section | What's in it |
 |---|---|
@@ -97,7 +97,7 @@ Everything is under **Configuration › Ultimate Bank**, and each panel can be t
 | Bank Tweaks | Turn the bank tweaks on, and each tweak |
 
 New features start **off** when you update, so nothing changes until you turn them on. Updated from 1.1 or earlier?
-Turn on Ultimate Bank Search under *Bank Search: General*. Bank Tweaks (1.4) is under *Bank Tweaks*.
+Turn on Bank Search under *Bank Search: General*. Bank Tweaks (1.4) is under *Bank Tweaks*.
 
 ## Development
 Requires JDK 11.

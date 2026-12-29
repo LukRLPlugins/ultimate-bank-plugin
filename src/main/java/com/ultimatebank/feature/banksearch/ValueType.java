@@ -3,7 +3,7 @@ package com.ultimatebank.feature.banksearch;
 import net.runelite.api.gameval.ItemID;
 
 /**
- * Which price the Ultimate Bank Search panel values items at.
+ * Which price the Bank Search panel values items at.
  */
 public enum ValueType
 {
