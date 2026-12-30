@@ -52,7 +52,8 @@ PRs are always opened by a user (Luk-Plugins), so expect RuneLite's bot to label
 (org-owned plugin repo vs user author); it's informational.
 
 **To release an update:**
-1. Add the version to `CHANGELOG.md` (player-facing, short bullets under New / Changed / Fixed) and update the README's
+1. Set `version=` in `runelite-plugin.properties` (the Hub shows it to players, or the commit hash if it's blank). Add
+   the version to `CHANGELOG.md` (player-facing, short bullets under New / Changed / Fixed) and update the README's
    "New in" line if it's a minor or major version.
 2. Run `/hub-check` (config keys diffed against the previous tag), then tag `vX.Y.Z` on `main`.
 3. Create the GitHub Release from the changelog section:
