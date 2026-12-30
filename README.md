@@ -6,8 +6,7 @@ A bank toolkit for [RuneLite](https://runelite.net), formerly called **Ultimate 
   the most bank space.
 - **Bank Search** (Items and History tabs) shows everything you own across your bank and POH storage, and what each visit changed.
 
-> **New in 1.6:** a new name (your settings and saved data stay as they are), and a **Corner icon** marker that shows
-> which storage each item would go in.
+> **New in 1.7:** one sidebar button instead of two, with **Savings**, **Items** and **History** as tabs of the same panel.
 > See the [changelog](CHANGELOG.md) for every version.
 
 ## Bank Savings
