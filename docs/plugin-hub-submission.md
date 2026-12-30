@@ -43,7 +43,8 @@ Run `/hub-check` to audit these automatically before each release.
 | v1.5.0 | `01d8af0` | https://github.com/runelite/plugin-hub/pull/19323 | superseded by v1.5.1 in the same PR (never merged on its own) |
 | v1.5.1 | `0d4db5d` | https://github.com/runelite/plugin-hub/pull/19323 | merged 2026-10-24 |
 | v1.6.0 | `97a6910` | https://github.com/runelite/plugin-hub/pull/23391 | merged 2026-12-29 |
-| v1.7.0 | `8d87d3e` | https://github.com/runelite/plugin-hub/pull/23479 | open, submitted 2026-12-29 |
+| v1.7.0 | `8d87d3e` | https://github.com/runelite/plugin-hub/pull/23479 | superseded by v1.7.1 in the same PR (never merged on its own) |
+| v1.7.1 | `a30f670` | https://github.com/runelite/plugin-hub/pull/23479 | open, submitted 2026-12-29 |
 
 **Fork:** `LukRLPlugins/plugin-hub` (org fork, set up for v1.1.0), so everything for these plugins lives in the org.
 Local clone: `../plugin-hub` (`origin` = org fork, `upstream` = runelite/plugin-hub). v1.0.0 went out from a
