@@ -2,7 +2,7 @@
 # Helper for the LukRLPlugins project board (org project #1), used by the /idea, /prototype, /approve and
 # /status skills. Columns and fields are looked up by name, so renaming IDs on GitHub doesn't break it.
 #
-#   board.sh whoami                         exit 1 unless the active gh account is Luk-Plugins
+#   board.sh whoami                         print the active gh account; exit 1 unless it's Luk-Plugins
 #   board.sh set <issue-or-pr-url> <Status> [Plugin]
 #                                           add the item to the board (if needed) and set its Status / Plugin
 #   board.sh list                           every board item as: status | plugin | #num | title | url
@@ -60,6 +60,7 @@ set_field()
 case "${1:-}" in
 	whoami)
 		whoami_check
+		echo "$LUK"
 		;;
 	set)
 		whoami_check
