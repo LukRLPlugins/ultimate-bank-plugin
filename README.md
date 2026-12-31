@@ -17,11 +17,11 @@ would come from.
   <tr>
     <td align="center" valign="top">
       <img src="docs/images/bank-markers.png" alt="Bank items with storable markers" height="420"><br>
-      <sub>Markers on items that could be stored outside the bank</sub>
+      <sub>Markers on items that could be stored outside the bank<br>(corner triangle style)</sub>
     </td>
     <td align="center" valign="top">
       <img src="docs/images/storage-panel.png" alt="Bank Savings panel ranking storage by bank slots freed" height="420"><br>
-      <sub>Each storage, the bank slots it frees,<br>your POH tier and what an upgrade adds</sub>
+      <sub>Savings: each storage, the bank slots it frees,<br>its items and your POH tier</sub>
     </td>
   </tr>
 </table>
@@ -41,8 +41,8 @@ would come from.
 <table>
   <tr>
     <td align="center" valign="top">
-      <img src="docs/images/storable-tab.png" alt="The storable tag tab, grouped by container" height="420"><br>
-      <sub>The <code>storable</code> tab, one titled group per storage</sub>
+      <img src="docs/images/storable-tab.png" alt="The storable tag tab, grouped by storage, with a picture of the storage on each item" height="420"><br>
+      <sub>The <code>storable</code> tab, one titled group per storage,<br>with the corner icon markers</sub>
     </td>
     <td align="center" valign="top">
       <img src="docs/images/poh-tiers.png" alt="POH tier settings"><br>
@@ -69,11 +69,11 @@ The **Items** and **History** tabs remember your bank and storage, per character
 <table>
   <tr>
     <td align="center" valign="top">
-      <img src="docs/images/search-items.png" alt="Bank Search items tab: the bank grouped by location with quantities and values" height="420"><br>
-      <sub>Items: everything in a location, most valuable first</sub>
+      <img src="docs/images/search-items.png" alt="Items tab: every location with its number of items, value and when it was last seen" height="420"><br>
+      <sub>Items: every location, its value and when you last saw it</sub>
     </td>
     <td align="center" valign="top">
-      <img src="docs/images/search-history.png" alt="Bank Search history tab: what each bank and POH visit changed" height="420"><br>
+      <img src="docs/images/search-history.png" alt="History tab: what each bank and POH visit changed" height="420"><br>
       <sub>History: what each visit took out or put in</sub>
     </td>
   </tr>
